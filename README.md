@@ -180,7 +180,7 @@ See [docs/TESTING.md](docs/TESTING.md) for manual extension, dashboard, and depl
 
 ## Walkthrough video
 
-The maximum-two-minute walkthrough video link will be added when available.
+[Watch the CodeTrail walkthrough](https://youtu.be/7ZNj8qBjfcI?si=uWenssSeqXvJv4O-).
 
 ## Screenshots
 
@@ -208,8 +208,8 @@ Potential future work, **not implemented**: student understanding checks/Code De
 
 - **GitHub repository:** https://github.com/Ahmad-Mahboob/Code-Trail
 - **Live dashboard:** https://dashboard-psi-six-80.vercel.app/
-- **Walkthrough video (maximum 2 minutes):** Not provided yet.
-- **Finale presentation deck (PDF/PPTX):** Not provided yet.
+- **Walkthrough video:** [Watch on YouTube](https://youtu.be/7ZNj8qBjfcI?si=uWenssSeqXvJv4O-)
+- **Finale presentation deck:** [Download the PDF](docs/submission/CodeTrail-Hackathon-Pitch.pdf)
 
 The supplied competition brief lists the build window as **November 16–28, 2026** and the Grand Finale as **December 2, 2026**.
 
