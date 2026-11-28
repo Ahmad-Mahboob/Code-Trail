@@ -32,17 +32,19 @@ The system does not collect activity from external editors or builds/runs not st
 
 ```mermaid
 flowchart TD
-  S[Student] --> V[VS Code workspace]
-  V --> E[CodeTrail extension]
-  E --> L[Session and event collection]
-  E --> SS[Snapshot manager]
-  L --> LS[(Local extension storage)]
-  SS --> LS
-  LS --> A[Report analysis and generation]
-  A --> J[Exported CodeTrail JSON report]
-  J -->|manual file import| D[React instructor dashboard]
-  D --> I[Instructor review]
+  Student["Student"] --> Workspace["VS Code workspace"]
+  Workspace --> Extension["CodeTrail extension"]
+  Extension --> Events["Session and event collection"]
+  Extension --> Snapshots["Snapshot manager"]
+  Events --> Storage["Local extension storage"]
+  Snapshots --> Storage
+  Storage --> Analysis["Report analysis and generation"]
+  Analysis --> Report["Exported CodeTrail JSON report"]
+  Report --> Dashboard["React instructor dashboard"]
+  Dashboard --> Instructor["Instructor review"]
 ```
+
+In short: a student works in VS Code, CodeTrail records supported activity locally, the student exports a JSON report, and an instructor opens that report in the dashboard.
 
 There is no server or shared database in this data flow. A report contains the source snapshot contents captured in that session, so treat exported reports as student work and share them only with authorized reviewers.
 
