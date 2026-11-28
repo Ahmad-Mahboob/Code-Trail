@@ -120,12 +120,12 @@ These categories distinguish application runtime from development-only tooling. 
 |---|---|
 | Extension platform | VS Code Extension API; Node.js built-in APIs for local file storage, hashing, and controlled processes |
 | Dashboard platform | Browser File API for user-selected report files, `TextEncoder` for byte-length validation, and `localStorage` for local review notes |
-| Hosting/source control | Vercel serves the static dashboard at the supplied live URL; GitHub hosts the public source repository. Neither is an application runtime API dependency |
+| Hosting/source control | Vercel Hobby (free tier) serves the static dashboard at the supplied live URL; GitHub Free hosts the public source repository. Neither is an application runtime API dependency |
 | Runtime APIs/models | No external API, LLM, authentication provider, backend, or report-upload API is used by the application source |
-| OpenAI Codex | Development assistance for coding, implementation, troubleshooting, and debugging |
-| OpenAI ChatGPT | Development assistance for product planning, architecture/specification, and documentation |
+| OpenAI Codex (Free tier) | Free-plan included coding-agent access for coding, implementation, troubleshooting, and debugging; subject to free-plan usage limits |
+| OpenAI ChatGPT (Free tier) | Free plan used for product planning, architecture/specification, and documentation; subject to free-plan usage limits |
 
-AI tools listed here assisted development only; they are not runtime CodeTrail features. The team should add any other AI tools or services used by contributors before submission.
+All listed services and tools were used on their free tiers; no paid accounts, subscriptions, or API usage were used. The AI tools assisted development only; they are not runtime CodeTrail features. No OpenAI API key or paid OpenAI API calls were used for the listed development assistance. CodeTrail does not call OpenAI APIs at runtime.
 
 ## Getting started
 
