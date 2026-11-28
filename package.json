@@ -1,0 +1,116 @@
+{
+  "name": "codetrail",
+  "displayName": "CodeTrail",
+  "description": "A privacy-conscious process recorder for programming assignments",
+  "version": "0.0.1",
+  "engines": {
+    "vscode": "^1.146.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [],
+  "main": "./dist/extension.js",
+  "contributes": {
+    "configuration": {
+      "title": "CodeTrail",
+      "properties": {
+        "codetrail.maxTrackedFileSizeKb": {
+          "type": "number",
+          "default": 1024,
+          "minimum": 1,
+          "maximum": 8192,
+          "description": "Maximum source file size in KiB for CodeTrail document event collection."
+        },
+        "codetrail.snapshotIntervalSeconds": {
+          "type": "number",
+          "default": 30,
+          "minimum": 5,
+          "maximum": 600,
+          "description": "Interval in seconds between snapshots when a tracked document has changed."
+		},
+		"codetrail.cppCompiler": {
+			"type": "string",
+			"default": "g++",
+			"description": "C++ compiler executable used by CodeTrail's controlled build task, for example g++, clang++, or an absolute executable path."
+        }
+      }
+    },
+    "commands": [
+      {
+        "command": "codetrail.verifySetup",
+        "title": "CodeTrail: Verify Extension Setup"
+      },
+      {
+        "command": "codetrail.startAssignment",
+        "title": "CodeTrail: Start Assignment"
+      },
+      {
+        "command": "codetrail.pauseRecording",
+        "title": "CodeTrail: Pause Recording"
+      },
+      {
+        "command": "codetrail.resumeRecording",
+        "title": "CodeTrail: Resume Recording"
+      },
+      {
+        "command": "codetrail.submitAssignment",
+        "title": "CodeTrail: Submit Assignment"
+      },
+      {
+        "command": "codetrail.recoverInterruptedSession",
+        "title": "CodeTrail: Recover Interrupted Session"
+      },
+      {
+        "command": "codetrail.showStorageLocation",
+        "title": "CodeTrail: Show Local Storage Location"
+      },
+      {
+        "command": "codetrail.exportSessionReport",
+        "title": "CodeTrail: Export Session Report"
+		},
+		{
+			"command": "codetrail.buildCurrentCppFile",
+			"title": "CodeTrail: Build Current C++ File"
+		},
+		{
+			"command": "codetrail.runLastBuild",
+			"title": "CodeTrail: Run Last Build"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run package",
+    "compile": "npm run check-types && npm run lint && node esbuild.js",
+    "watch": "npm-run-all -p watch:*",
+    "watch:esbuild": "node esbuild.js --watch",
+    "watch:tsc": "tsc --noEmit --watch --project tsconfig.json",
+    "package": "npm run check-types && npm run lint && node esbuild.js --production",
+    "compile-tests": "tsc -p . --outDir out",
+    "test:unit": "npm run compile-tests && mocha --ui tdd out/test/session.test.js out/test/activity.test.js out/test/storage.test.js out/test/analysis.test.js out/test/privacy.test.js",
+    "watch-tests": "tsc -p . -w --outDir out",
+    "dashboard:dev": "npm --prefix apps/dashboard run dev",
+    "dashboard:build": "npm --prefix apps/dashboard run build",
+    "dashboard:test": "npm --prefix apps/dashboard test",
+    "pretest": "npm run compile-tests && npm run compile && npm run lint",
+    "check-types": "tsc --noEmit",
+    "lint": "eslint src",
+    "test": "vscode-test"
+  },
+  "devDependencies": {
+    "@types/vscode": "^1.146.0",
+    "@types/mocha": "^10.0.10",
+    "@types/node": "24.x",
+    "typescript-eslint": "^8.61.1",
+    "eslint": "^10.5.0",
+    "esbuild": "^0.28.1",
+    "npm-run-all": "^4.1.5",
+    "typescript": "^6.0.3",
+    "@vscode/test-cli": "^0.0.15",
+    "@vscode/test-electron": "^3.0.0"
+  },
+  "overrides": {
+    "diff": "^8.0.4",
+    "serialize-javascript": "^7.0.6"
+  }
+}

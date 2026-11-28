@@ -1,0 +1,268 @@
+{
+  "schemaVersion": 1,
+  "reportId": "demo-report-large-insertion",
+  "generatedAt": "2026-10-15T09:22:00.000Z",
+  "session": {
+    "sessionId": "demo-insertion-session",
+    "assignmentId": "CS101-DEMO",
+    "assignmentTitle": "Large insertion example",
+    "courseName": "Introduction to Programming · Demo",
+    "workspaceId": "fabricated-demo-workspace",
+    "state": "SUBMITTED",
+    "startedAt": "2026-10-15T09:00:00.000Z",
+    "submittedAt": "2026-10-15T09:22:00.000Z",
+    "studentIdentifier": "DEMO-002",
+    "aiPolicy": "unspecified",
+    "recordingCoverage": {
+      "activeDurationMs": 1320000,
+      "pausedDurationMs": 0,
+      "interruptedDurationMs": 0,
+      "interruptionCount": 0
+    }
+  },
+  "summary": {
+    "documentChangeCount": 2,
+    "insertionCharacters": 476,
+    "deletionCharacters": 4,
+    "saveCount": 0,
+    "snapshotCount": 2,
+    "buildAttempts": 2,
+    "successfulBuilds": 1,
+    "failedBuilds": 1,
+    "executionAttempts": 0,
+    "editingSessionCount": 1,
+    "distinctFilesModified": 1,
+    "averageEditIntervalMs": 540000,
+    "buildDurationsMs": [
+      460,
+      610
+    ],
+    "timeBetweenBuildsMs": [
+      240000
+    ],
+    "finalBuildSucceeded": true,
+    "snapshotSizeChanges": [
+      {
+        "filePath": "main.cpp",
+        "previousLength": 49,
+        "currentLength": 179,
+        "delta": 130
+      }
+    ]
+  },
+  "coverage": {
+    "status": "COMPLETE",
+    "activeDurationMs": 1320000,
+    "pausedDurationMs": 0,
+    "interruptedDurationMs": 0,
+    "interruptionCount": 0,
+    "filesObserved": [
+      "main.cpp"
+    ],
+    "filesWithSnapshots": [
+      "main.cpp"
+    ],
+    "recordingGaps": [],
+    "missingEvidence": []
+  },
+  "files": [
+    {
+      "filePath": "main.cpp",
+      "snapshotIds": [
+        "demo-insertion-snapshot-1",
+        "demo-insertion-snapshot-2"
+      ],
+      "changeCount": 2,
+      "observedSizeChanges": [
+        130
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "indicatorId": "demo-large-insertion",
+      "code": "LARGE_INSERTION_OBSERVED",
+      "severity": "REVIEW",
+      "explanation": "A substantial insertion was observed (438 characters, 14 lines). The source and origin of the text are unknown; this observation is not proof of copying or misconduct.",
+      "evidenceEventIds": [
+        "demo-insertion-session-event-4"
+      ],
+      "generatedAt": "2026-10-15T09:22:00.000Z",
+      "filePath": "main.cpp",
+      "relevantTime": "2026-10-15T09:11:00.000Z",
+      "limitations": [
+        "Edit size alone cannot identify where text came from or who authored it."
+      ],
+      "metadata": {
+        "insertedCharacters": 438,
+        "insertedLines": 14
+      }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "demo-insertion-session-event-1",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 1,
+      "eventType": "SESSION_STARTED",
+      "timestamp": "2026-10-15T09:00:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    },
+    {
+      "eventId": "demo-insertion-session-event-2",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 2,
+      "eventType": "DOCUMENT_CHANGED",
+      "timestamp": "2026-10-15T09:02:00.000Z",
+      "source": "VSCODE_DOCUMENT_EVENT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "insertedCharacters": 38,
+        "deletedCharacters": 0,
+        "insertedLines": 3,
+        "deletedLines": 0,
+        "documentVersion": 2,
+        "reason": "unknown",
+        "changeRanges": []
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-3",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 3,
+      "eventType": "SNAPSHOT_CREATED",
+      "timestamp": "2026-10-15T09:04:00.000Z",
+      "source": "CODETRAIL_SNAPSHOT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "documentVersion": 2,
+        "snapshotId": "demo-insertion-snapshot-1",
+        "contentHash": "642a78892a701d651314d5874bc3658f6042eae9cb907028d58990b5a4a88f8a",
+        "contentLength": 49
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-4",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 4,
+      "eventType": "DOCUMENT_CHANGED",
+      "timestamp": "2026-10-15T09:11:00.000Z",
+      "source": "VSCODE_DOCUMENT_EVENT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "insertedCharacters": 438,
+        "deletedCharacters": 4,
+        "insertedLines": 14,
+        "deletedLines": 1,
+        "documentVersion": 4,
+        "reason": "unknown",
+        "changeRanges": []
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-5",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 5,
+      "eventType": "SNAPSHOT_CREATED",
+      "timestamp": "2026-10-15T09:12:00.000Z",
+      "source": "CODETRAIL_SNAPSHOT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "documentVersion": 4,
+        "snapshotId": "demo-insertion-snapshot-2",
+        "contentHash": "b310a45d0283db865057d0f741ee658235eb49148c0189d65795d5d8090b7655",
+        "contentLength": 179
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-6",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 6,
+      "eventType": "BUILD_STARTED",
+      "timestamp": "2026-10-15T09:14:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "filePath": "main.cpp",
+      "metadata": {
+        "operationId": "demo-build-fail"
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-7",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 7,
+      "eventType": "BUILD_FINISHED",
+      "timestamp": "2026-10-15T09:14:01.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "filePath": "main.cpp",
+      "metadata": {
+        "operationId": "demo-build-fail",
+        "succeeded": false,
+        "exitCode": 1,
+        "durationMs": 460
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-8",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 8,
+      "eventType": "BUILD_STARTED",
+      "timestamp": "2026-10-15T09:18:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "filePath": "main.cpp",
+      "metadata": {
+        "operationId": "demo-build-pass"
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-9",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 9,
+      "eventType": "BUILD_FINISHED",
+      "timestamp": "2026-10-15T09:18:01.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "filePath": "main.cpp",
+      "metadata": {
+        "operationId": "demo-build-pass",
+        "succeeded": true,
+        "exitCode": 0,
+        "durationMs": 610
+      }
+    },
+    {
+      "eventId": "demo-insertion-session-event-10",
+      "sessionId": "demo-insertion-session",
+      "sequenceNumber": 10,
+      "eventType": "SESSION_SUBMITTED",
+      "timestamp": "2026-10-15T09:22:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshotId": "demo-insertion-snapshot-1",
+      "sessionId": "demo-insertion-session",
+      "filePath": "main.cpp",
+      "timestamp": "2026-10-15T09:04:00.000Z",
+      "documentVersion": 2,
+      "contentHash": "642a78892a701d651314d5874bc3658f6042eae9cb907028d58990b5a4a88f8a",
+      "contentLength": 49,
+      "content": "#include <iostream>\nint main() {\n    return 0;\n}\n"
+    },
+    {
+      "snapshotId": "demo-insertion-snapshot-2",
+      "sessionId": "demo-insertion-session",
+      "filePath": "main.cpp",
+      "timestamp": "2026-10-15T09:12:00.000Z",
+      "documentVersion": 4,
+      "contentHash": "b310a45d0283db865057d0f741ee658235eb49148c0189d65795d5d8090b7655",
+      "contentLength": 179,
+      "content": "#include <iostream>\n#include <vector>\nint main() {\n    std::vector<int> values{1, 2, 3, 4, 5};\n    for (const auto value : values) { std::cout << value << \"\\n\"; }\n    return 0;\n}\n"
+    }
+  ],
+  "limitations": [
+    "CodeTrail records observable activity within the configured workspace. It does not establish the human or AI origin of source code and does not independently determine academic misconduct.",
+    "This report is fabricated demonstration data and is not a real student submission."
+  ]
+}

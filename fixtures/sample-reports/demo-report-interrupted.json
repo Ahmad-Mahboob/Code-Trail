@@ -1,0 +1,244 @@
+{
+  "schemaVersion": 1,
+  "reportId": "demo-report-interrupted",
+  "generatedAt": "2026-10-15T09:28:00.000Z",
+  "session": {
+    "sessionId": "demo-interrupted-session",
+    "assignmentId": "CS101-DEMO",
+    "assignmentTitle": "Interrupted session example",
+    "courseName": "Introduction to Programming · Demo",
+    "workspaceId": "fabricated-demo-workspace",
+    "state": "SUBMITTED",
+    "startedAt": "2026-10-15T09:00:00.000Z",
+    "submittedAt": "2026-10-15T09:28:00.000Z",
+    "studentIdentifier": "DEMO-003",
+    "aiPolicy": "unspecified",
+    "recordingCoverage": {
+      "activeDurationMs": 960000,
+      "pausedDurationMs": 0,
+      "interruptedDurationMs": 720000,
+      "interruptionCount": 1
+    }
+  },
+  "summary": {
+    "documentChangeCount": 2,
+    "insertionCharacters": 82,
+    "deletionCharacters": 0,
+    "saveCount": 0,
+    "snapshotCount": 2,
+    "buildAttempts": 0,
+    "successfulBuilds": 0,
+    "failedBuilds": 0,
+    "executionAttempts": 0,
+    "editingSessionCount": 1,
+    "distinctFilesModified": 1,
+    "averageEditIntervalMs": 1200000,
+    "buildDurationsMs": [],
+    "timeBetweenBuildsMs": [],
+    "snapshotSizeChanges": [
+      {
+        "filePath": "main.cpp",
+        "previousLength": 29,
+        "currentLength": 79,
+        "delta": 50
+      }
+    ]
+  },
+  "coverage": {
+    "status": "INTERRUPTED",
+    "activeDurationMs": 960000,
+    "pausedDurationMs": 0,
+    "interruptedDurationMs": 720000,
+    "interruptionCount": 1,
+    "filesObserved": [
+      "main.cpp"
+    ],
+    "filesWithSnapshots": [
+      "main.cpp"
+    ],
+    "recordingGaps": [
+      {
+        "eventId": "demo-interrupted-session-event-5",
+        "startedAt": "2026-10-15T09:10:00.000Z",
+        "endedAt": "2026-10-15T09:22:00.000Z",
+        "durationMs": 720000
+      }
+    ],
+    "missingEvidence": []
+  },
+  "files": [
+    {
+      "filePath": "main.cpp",
+      "snapshotIds": [
+        "demo-interrupted-snapshot-1",
+        "demo-interrupted-snapshot-2"
+      ],
+      "changeCount": 2,
+      "observedSizeChanges": [
+        50
+      ]
+    }
+  ],
+  "indicators": [
+    {
+      "indicatorId": "demo-tracking-gap",
+      "code": "TRACKING_GAP_RECORDED",
+      "severity": "INFO",
+      "explanation": "A recording interruption from 2026-10-15T09:10:00.000Z to 2026-10-15T09:22:00.000Z (720000 ms) is visible in the coverage record. Activity during that interval was not observed; this is not evidence of misconduct.",
+      "evidenceEventIds": [
+        "demo-interrupted-session-event-5"
+      ],
+      "generatedAt": "2026-10-15T09:28:00.000Z",
+      "relevantTime": "2026-10-15T09:10:00.000Z",
+      "limitations": [
+        "Activity during a tracking gap is unavailable to CodeTrail."
+      ],
+      "metadata": {
+        "durationMs": 720000
+      }
+    }
+  ],
+  "events": [
+    {
+      "eventId": "demo-interrupted-session-event-1",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 1,
+      "eventType": "SESSION_STARTED",
+      "timestamp": "2026-10-15T09:00:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    },
+    {
+      "eventId": "demo-interrupted-session-event-2",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 2,
+      "eventType": "DOCUMENT_CHANGED",
+      "timestamp": "2026-10-15T09:04:00.000Z",
+      "source": "VSCODE_DOCUMENT_EVENT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "insertedCharacters": 32,
+        "deletedCharacters": 0,
+        "insertedLines": 2,
+        "deletedLines": 0,
+        "documentVersion": 1,
+        "reason": "unknown",
+        "changeRanges": []
+      }
+    },
+    {
+      "eventId": "demo-interrupted-session-event-3",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 3,
+      "eventType": "SNAPSHOT_CREATED",
+      "timestamp": "2026-10-15T09:05:00.000Z",
+      "source": "CODETRAIL_SNAPSHOT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "documentVersion": 1,
+        "snapshotId": "demo-interrupted-snapshot-1",
+        "contentHash": "e57edfec23a1f216546359330b31b5c03616ad0529292230dd20e8da3b26c7c1",
+        "contentLength": 29
+      }
+    },
+    {
+      "eventId": "demo-interrupted-session-event-4",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 4,
+      "eventType": "SESSION_INTERRUPTED",
+      "timestamp": "2026-10-15T09:10:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    },
+    {
+      "eventId": "demo-interrupted-session-event-5",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 5,
+      "eventType": "TRACKING_GAP",
+      "timestamp": "2026-10-15T09:22:00.000Z",
+      "source": "CODETRAIL_RECOVERY",
+      "metadata": {
+        "startedAt": "2026-10-15T09:10:00.000Z",
+        "endedAt": "2026-10-15T09:22:00.000Z",
+        "durationMs": 720000
+      }
+    },
+    {
+      "eventId": "demo-interrupted-session-event-6",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 6,
+      "eventType": "SESSION_RESUMED",
+      "timestamp": "2026-10-15T09:22:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    },
+    {
+      "eventId": "demo-interrupted-session-event-7",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 7,
+      "eventType": "DOCUMENT_CHANGED",
+      "timestamp": "2026-10-15T09:24:00.000Z",
+      "source": "VSCODE_DOCUMENT_EVENT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "insertedCharacters": 50,
+        "deletedCharacters": 0,
+        "insertedLines": 2,
+        "deletedLines": 0,
+        "documentVersion": 4,
+        "reason": "unknown",
+        "changeRanges": []
+      }
+    },
+    {
+      "eventId": "demo-interrupted-session-event-8",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 8,
+      "eventType": "SNAPSHOT_CREATED",
+      "timestamp": "2026-10-15T09:24:00.000Z",
+      "source": "CODETRAIL_SNAPSHOT",
+      "filePath": "main.cpp",
+      "metadata": {
+        "documentVersion": 4,
+        "snapshotId": "demo-interrupted-snapshot-2",
+        "contentHash": "300539226b13de22406c6b4c30635366d345930f9bc29b73cbac59674afe93d1",
+        "contentLength": 79
+      }
+    },
+    {
+      "eventId": "demo-interrupted-session-event-9",
+      "sessionId": "demo-interrupted-session",
+      "sequenceNumber": 9,
+      "eventType": "SESSION_SUBMITTED",
+      "timestamp": "2026-10-15T09:28:00.000Z",
+      "source": "CODETRAIL_COMMAND",
+      "metadata": {}
+    }
+  ],
+  "snapshots": [
+    {
+      "snapshotId": "demo-interrupted-snapshot-1",
+      "sessionId": "demo-interrupted-session",
+      "filePath": "main.cpp",
+      "timestamp": "2026-10-15T09:05:00.000Z",
+      "documentVersion": 1,
+      "contentHash": "e57edfec23a1f216546359330b31b5c03616ad0529292230dd20e8da3b26c7c1",
+      "contentLength": 29,
+      "content": "int main() {\n    return 0;\n}\n"
+    },
+    {
+      "snapshotId": "demo-interrupted-snapshot-2",
+      "sessionId": "demo-interrupted-session",
+      "filePath": "main.cpp",
+      "timestamp": "2026-10-15T09:24:00.000Z",
+      "documentVersion": 4,
+      "contentHash": "300539226b13de22406c6b4c30635366d345930f9bc29b73cbac59674afe93d1",
+      "contentLength": 79,
+      "content": "#include <iostream>\nint main() {\n    std::cout << \"Recovered\";\n    return 0;\n}\n"
+    }
+  ],
+  "limitations": [
+    "CodeTrail records observable activity within the configured workspace. It does not establish the human or AI origin of source code and does not independently determine academic misconduct.",
+    "This report is fabricated demonstration data and is not a real student submission."
+  ]
+}

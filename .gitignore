@@ -1,0 +1,45 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Build output
+**/dist/
+**/out/
+**/build/
+coverage/
+**/coverage/
+*.tsbuildinfo
+
+# Environment files (keep examples with safe placeholders)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# VS Code local data; keep shared launch/tasks/settings files
+.vscode/*.log
+.vscode-test/
+.vscode-test/**
+
+# Local CodeTrail recordings and generated assignment binaries
+.codetrail/
+codetrail-local-data/
+local-recordings/
+private-reports/
+student-recordings/
+.codetrail-build/
+
+# Generated extension packages
+*.vsix
+*.vsix
