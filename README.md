@@ -2,33 +2,33 @@
 
 **From submitted code to demonstrated understanding.**
 
-CodeTrail is a VS Code extension and companion instructor dashboard for reviewing the observable development process behind programming assignments. During an explicitly started assignment session, the extension records supported C/C++ document edits and saves, source snapshots, session state, and builds or runs initiated through CodeTrail. It exports a JSON report that an instructor can inspect locally in the browser. The report adds context to a final submission; it does not determine authorship or misconduct.
+CodeTrail pairs a VS Code extension with an instructor dashboard. During an explicitly started programming assignment session, the extension records supported C/C++ document activity, snapshots, and builds/runs launched through CodeTrail. Students can export a JSON report for an instructor to review alongside the final submission. The activity is contextual evidence; it is not proof of authorship or misconduct.
 
-**Hackathon:** Capital Youth Expo — Hackathon (Innovation Sprint), Competition Code 04-HK  
-**Track:** Education / EdTech  
-**Live dashboard:** Not deployed yet.  
-**Public repository:** Not published yet.
+**Capital Youth Expo — Hackathon (Innovation Sprint), Competition 04-HK**
 
-## The problem and approach
+**Registered track:** Education
 
-Introductory programming assessment often centers on the final source files. That view may not show when a learner tested, revised, or recovered from errors. CodeTrail provides a limited activity record alongside the final work so an instructor can ask better follow-up questions and review process evidence in context. AI assistance can be legitimate under a course policy; a final file or a large edit alone cannot establish how code was authored.
+**Live instructor dashboard:** [dashboard-psi-six-80.vercel.app](https://dashboard-psi-six-80.vercel.app/)
 
-The student starts, pauses, resumes, or submits a session in VS Code. While recording is active, CodeTrail observes changes and saves in supported `.c`, `.cpp`, `.h`, and `.hpp` workspace files, creates deduplicated snapshots, and records builds/runs started by its own commands. On submission it analyzes the recorded events and writes a versioned report. The separate React dashboard validates an imported report before presenting its overview, timeline, indicators, and snapshot comparisons.
+**Public source repository:** [Ahmad-Mahboob/Code-Trail](https://github.com/Ahmad-Mahboob/Code-Trail)
 
-## What is implemented
+## Project overview
 
-- Assignment session start, pause, resume, submission, and interrupted-session recovery.
-- Local event storage, serialized writes, JSONL recovery, and session metadata.
-- Supported C/C++ edit/save event collection and source snapshots with SHA-256 content hashes and consecutive-content deduplication.
-- CodeTrail-managed C++17 build and run commands, including exit status and duration events.
-- Versioned report generation with coverage information and review indicators such as a large insertion observation.
-- Browser dashboard with schema validation, report overview, event filters/timeline, evidence context, snapshot history, and line comparison.
-- Optional private instructor notes and reviewed status saved in that browser's local storage.
-- Three fabricated sample reports and a one-click **Try Sample Report** demo.
+CodeTrail is designed for introductory programming students, university programming instructors, computing departments, and educational institutions teaching programming fundamentals. Final-code-only assessment can make it difficult to understand how a learner approached, tested, and revised a solution. CodeTrail offers instructors a limited record of supported development activity to inform a conversation about the work.
 
-The system does not collect activity from external editors or builds/runs not started by CodeTrail. The React dashboard has no backend and does not upload reports.
+AI assistance can be legitimate under a course policy. CodeTrail does not assume otherwise, and it does not determine whether code came from a person or an AI system.
+
+## Problem statement
+
+Generative AI can produce substantial portions of a programming assignment. If a student submits work they do not understand, reviewing only the final files can make it difficult for an instructor to assess the student's programming fundamentals or decide what follow-up discussion is needed. At the same time, AI-assisted learning can be allowed and beneficial. Instructors need context and conversation, not an unsupported automatic verdict based on a student's tool use.
 
 ## How it works
+
+1. A student opens an assignment workspace in VS Code and explicitly starts a CodeTrail session.
+2. While recording is active, the extension records edits and saves in supported `.c`, `.cpp`, `.h`, and `.hpp` files, and creates source snapshots.
+3. CodeTrail build/run commands record their own C++ build and execution results.
+4. On submission, CodeTrail analyzes available events, records coverage limitations, and generates a versioned JSON report.
+5. The student exports the report. An instructor opens it in the browser dashboard to review the overview, timeline, indicators, and snapshots.
 
 ```mermaid
 flowchart TD
@@ -44,63 +44,105 @@ flowchart TD
   Dashboard --> Instructor["Instructor review"]
 ```
 
-In short: a student works in VS Code, CodeTrail records supported activity locally, the student exports a JSON report, and an instructor opens that report in the dashboard.
+In short: activity is recorded locally in VS Code, exported by the student as JSON, and opened by the instructor in the dashboard. There is no backend or shared database.
 
-There is no server or shared database in this data flow. A report contains the source snapshot contents captured in that session, so treat exported reports as student work and share them only with authorized reviewers.
+## Implemented features
 
-## Privacy, fairness, and interpretation
+- Assignment session start, pause, resume, submit, and interrupted-session recovery.
+- Assignment-scoped document edit/save events for supported C/C++ files, with insertion/deletion metadata.
+- Initial, saved, changed-interval, and final source snapshots; SHA-256 hashing avoids consecutive duplicate snapshots.
+- CodeTrail-managed C++17 build and run commands with duration and exit-status events.
+- Report summary, coverage context, evidence-linked review indicators, and JSON export.
+- Dashboard overview, chronological event timeline and filters, indicator evidence, snapshot navigation, and line comparison.
+- Optional instructor notes and reviewed status stored in the current browser's local storage.
+- A one-click **Try Sample Report** experience backed by fabricated data, plus three synthetic report fixtures for tests.
 
-Recording is assignment-scoped and begins only after the student starts a session. The extension records VS Code document events for supported source files; it does not implement global physical keyboard logging or global clipboard monitoring. Session data is stored on the local machine in VS Code extension global storage. Exported reports embed source snapshots. The dashboard parses imported JSON in the browser and keeps review notes/status in browser `localStorage`; the app source contains no report upload or backend API flow.
+External editor activity and builds/runs not started through CodeTrail are outside the observed workflow. No LMS, authentication, instructor collaboration, student understanding quiz, or other planned roadmap items are currently implemented.
 
-Coverage can be incomplete or interrupted. Activity during a tracking gap is unavailable. Other editors and workflows outside CodeTrail are not observed. Large insertions and other indicators are observations for human review, not proof of AI use, copying, or authorship. Instructors must consider context and give students a fair opportunity to explain their work.
+## Architecture
+
+```text
+Student workspace in VS Code
+  -> CodeTrail extension (commands, session, document recorder, snapshots)
+  -> VS Code extension global storage (events, session metadata, source snapshots)
+  -> report analysis and JSON export
+  -> user-selected report file
+  -> React dashboard (browser-side validation and review)
+  -> instructor
+```
+
+The dashboard is a separate static React/TypeScript application. It parses a user-selected report in the browser and validates schema version 1, required fields, event/snapshot references, evidence links, and snapshot byte lengths before showing the report. It enforces a 100 MB import limit. The app has no report-upload API, backend, or shared database. Dashboard notes/status are local to that browser and are not included in the report.
+
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) for component details.
+
+## Privacy and fairness
+
+- Recording begins only after the student starts an assignment session; pause and resume are explicit.
+- The extension observes VS Code document events for supported files. It does not implement global physical keyboard logging or global clipboard monitoring.
+- Session events and snapshots are stored on the local machine in VS Code extension global storage. CodeTrail does not encrypt them.
+- Exported reports embed the captured source snapshots. Treat reports as student work and share them only with authorized reviewers.
+- The dashboard processes the selected JSON in the browser. Review notes/status use browser `localStorage` and do not synchronize.
+- Pauses, interruptions, unsupported file types, external editors, and external build/run workflows can leave gaps in the evidence.
+- A large insertion or another indicator is an observation for human review. It does not prove AI use, copying, or authorship; instructors make decisions with context and a fair opportunity for student explanation.
 
 ## Technology and disclosures
 
-| Area               | Technologies confirmed in the project                             |
-| ------------------ | ----------------------------------------------------------------- |
-| Extension          | TypeScript, VS Code Extension API, Node.js tooling, esbuild       |
-| Dashboard          | React, TypeScript, Vite, Tailwind CSS, Zod, `diff`                |
-| Tests and quality  | Mocha, VS Code Test CLI/Electron, Vitest, TypeScript, ESLint      |
-| Package management | npm; root and dashboard each have a committed `package-lock.json` |
+### Application runtime libraries
 
-Runtime libraries used by the dashboard are React, React DOM, Zod, and `diff`. Extension code bundles its TypeScript with esbuild and uses VS Code's extension API; it declares no separate application runtime package dependency. Development/build dependencies are listed in each `package.json` (including Vite, Tailwind's Vite plugin, TypeScript, ESLint, esbuild, Mocha, Vitest, and VS Code test tooling).
+| Application | Direct runtime dependencies |
+|---|---|
+| VS Code extension | VS Code Extension API and Node.js built-in modules (`crypto`, `fs`, `path`, `child_process`); no separate application runtime package dependency is declared |
+| Instructor dashboard | `react`, `react-dom`, `zod`, `diff` |
 
-The app uses no external API, model, authentication provider, or backend service at runtime. OpenAI Codex was used as a development coding assistant for implementation, troubleshooting, release review, and documentation; it is not called by CodeTrail at runtime. No separate icon or UI component package is installed; interface icons are inline SVGs. The UI uses system/browser fonts. See the package manifests and lockfiles for exact transitive dependency versions.
+### Development and build dependencies
 
-## Repository layout
+| Manifest | Direct build/development dependencies |
+|---|---|
+| Root `package.json` | `esbuild`, `eslint`, `npm-run-all`, `typescript`, `typescript-eslint` |
+| `apps/dashboard/package.json` | `@tailwindcss/vite`, `@vitejs/plugin-react`, `tailwindcss`, `typescript`, `vite` |
 
-```text
-apps/dashboard/                 React report analyzer (Vite)
-  src/                          UI, importer, schema, and importer tests
-fixtures/sample-reports/        Fabricated demonstration reports
-fixtures/generate-sample-reports.mjs
-src/                            VS Code extension
-  analysis/                     Event aggregation and report analysis
-  storage/                      Local event, snapshot, and metadata persistence
-  test/                         Extension unit and Extension Host tests
-docs/                           Architecture, deployment, tests, checklist
-.vscode/                        Shared launch and task configuration
-package.json                    Extension scripts and manifest
-```
+### Testing dependencies
+
+| Manifest | Direct test dependencies |
+|---|---|
+| Root `package.json` | `@vscode/test-cli`, `@vscode/test-electron`; the extension unit script uses Mocha, resolved transitively through the VS Code test tooling |
+| `apps/dashboard/package.json` | `vitest` |
+
+### Type declarations
+
+The root manifest directly includes `@types/mocha`, `@types/node`, and `@types/vscode`. The dashboard directly includes `@types/node`, `@types/react`, and `@types/react-dom`.
+
+These categories distinguish application runtime from development-only tooling. Exact resolved versions and other transitive dependencies are recorded in the two npm lockfiles. The dashboard includes inline SVG icons and system/browser fonts; no separate icon or UI component package is installed.
+
+### Platform APIs, external services, and AI tools
+
+| Use | Disclosure |
+|---|---|
+| Extension platform | VS Code Extension API; Node.js built-in APIs for local file storage, hashing, and controlled processes |
+| Dashboard platform | Browser File API for user-selected report files, `TextEncoder` for byte-length validation, and `localStorage` for local review notes |
+| Hosting/source control | Vercel serves the static dashboard at the supplied live URL; GitHub hosts the public source repository. Neither is an application runtime API dependency |
+| Runtime APIs/models | No external API, LLM, authentication provider, backend, or report-upload API is used by the application source |
+| OpenAI Codex | Development assistance for coding, implementation, troubleshooting, and debugging |
+| OpenAI ChatGPT | Development assistance for product planning, architecture/specification, and documentation |
+
+AI tools listed here assisted development only; they are not runtime CodeTrail features. The team should add any other AI tools or services used by contributors before submission.
 
 ## Getting started
 
-Prerequisites: Node.js and npm, Visual Studio Code compatible with the `engines.vscode` value in the root `package.json`, and a C++ compiler (default `g++`) if you want to use the controlled C++ build/run commands.
+Prerequisites: Node.js 20.19+ or 22.12+ for the dashboard toolchain, npm, and Visual Studio Code compatible with the root manifest's `engines.vscode` requirement. Install a C++ compiler such as `g++` if using the extension's build/run commands.
 
 ```powershell
-git clone <YOUR_PUBLIC_REPOSITORY_URL>
-cd codetrail
+git clone https://github.com/Ahmad-Mahboob/Code-Trail.git
+cd Code-Trail
 npm ci
 npm run compile
 ```
 
-Open the repository folder in VS Code and press **F5**. In the Extension Development Host window, open a separate assignment workspace and run **CodeTrail: Start Assignment** from the Command Palette. Follow the prompts, edit and save a supported source file, optionally use CodeTrail's C++ build/run commands, then submit and export a report. The full walkthrough and storage details are in [docs/TESTING.md](docs/TESTING.md).
+Open the cloned folder in VS Code and press **F5** to launch the Extension Development Host. In that new window, open a separate assignment workspace, start a session, edit/save a supported file, and optionally use CodeTrail's build/run commands. Submit the session and use **CodeTrail: Export Session Report** to save its JSON report.
 
-Extension commands include Start Assignment, Pause Recording, Resume Recording, Submit Assignment, Recover Interrupted Session, Show Local Storage Location, Export Session Report, Build Current C++ File, and Run Last Build. Use `codetrail.cppCompiler` to select a compiler executable. Build output is placed in `.codetrail-build/` and is ignored by Git.
+The root `npm run package` creates the production extension bundle after type/lint checks; it does not create a `.vsix`. VSIX/Marketplace packaging is not configured because this repository has no `@vscode/vsce` dependency or team publisher ID.
 
-The root `npm run package` script creates the production extension bundle after type/lint checks; it does not create a `.vsix`. This repository does not currently include the VS Code Marketplace packaging tool or a team publisher ID, so marketplace/VSIX publishing is not configured.
-
-## Instructor dashboard
+## Run the instructor dashboard
 
 From the repository root:
 
@@ -109,7 +151,7 @@ npm ci --prefix apps/dashboard
 npm run dashboard:dev
 ```
 
-Or run dashboard commands from `apps/dashboard`:
+Or from `apps/dashboard`:
 
 ```powershell
 npm ci
@@ -118,55 +160,57 @@ npm run build
 npm test
 ```
 
-Use **Try Sample Report** to explore fabricated data, or **Import report** to select a CodeTrail `.json` export. The importer enforces schema version 1, validates required fields and evidence links, checks snapshot byte lengths, and rejects reports over 100 MB. Invalid files display an explanation rather than opening as a report.
+Choose **Try Sample Report** to explore fabricated data, or **Import report** to open a CodeTrail `.json` export. Review the submission overview, event timeline/filters, review indicators, and snapshots/comparison. Invalid or unsupported JSON reports display a validation error.
 
-## Build and test commands
+## Testing
 
-| Command from repository root | Purpose                                                        |
-| ---------------------------- | -------------------------------------------------------------- |
-| `npm run compile`            | Extension type check, lint, and production bundle              |
-| `npm run test:unit`          | Extension/session/storage/analysis/privacy unit tests          |
-| `npm test`                   | VS Code Extension Host tests; test runner may download VS Code |
-| `npm run dashboard:build`    | Dashboard TypeScript check and Vite production build           |
-| `npm run dashboard:test`     | Dashboard report importer and fixture tests                    |
+| Command from the repository root | Purpose |
+|---|---|
+| `npm run compile` | Extension type check, lint, and esbuild bundle |
+| `npm run test:unit` | Extension session, activity, storage/recovery, analysis, and privacy tests |
+| `npm test` | VS Code Extension Host tests; may need to download a matching VS Code test instance |
+| `npm run dashboard:build` | Dashboard TypeScript check and Vite production build |
+| `npm run dashboard:test` | Dashboard importer/schema and synthetic fixture tests |
 
-See [docs/TESTING.md](docs/TESTING.md) for the manual checks and known environment requirements. A passing local build is not a substitute for running the Extension Host scenario in VS Code.
+See [docs/TESTING.md](docs/TESTING.md) for manual extension, dashboard, and deployment scenarios. Test results from the latest release audit are recorded there when completed.
 
-## Vercel deployment
+## Live demo
 
-Deploy only `apps/dashboard`, not the VS Code extension. The app is a static Vite SPA with relative asset paths, no backend, no environment variables, and no browser-history router requiring a rewrite.
+[Open the live CodeTrail instructor dashboard](https://dashboard-psi-six-80.vercel.app/). This is the React report analyzer, not the VS Code extension. Import a report or use **Try Sample Report**. The dashboard reads selected reports in the browser; there is no report upload service.
 
-| Vercel setting        | Value            |
-| --------------------- | ---------------- |
-| Root Directory        | `apps/dashboard` |
-| Framework Preset      | Vite             |
-| Install Command       | `npm ci`         |
-| Build Command         | `npm run build`  |
-| Output Directory      | `dist`           |
-| Environment Variables | None             |
+## Walkthrough video
 
-The dashboard has not been deployed; no live URL is available yet. Follow [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) to connect a public GitHub repository and verify the generated deployment URL.
+The maximum-two-minute walkthrough video link will be added when available.
 
-## Demo and submission
+## Screenshots
 
-- **Live demo:** Not deployed yet.
-- **Walkthrough video (maximum 2 minutes):** Not recorded yet.
-- **Finale presentation (PDF or PPTX):** Not prepared/linked yet.
-- **Team:** Names and responsibilities to be supplied by the team.
+The following screenshots show the extension and instructor dashboard. Student-identifying text and the local workspace path have been redacted in the public copies.
 
-The competition brief provided for this release task gives a submission deadline of **November 28, 2026 at 11:59 PM** and a Grand Finale on **December 2, 2026** (five-minute presentation plus two-minute Q&A). Confirm these details against the team's official manual. The registered track remains unverified. Track screenshots and recording guidance are listed in [docs/SUBMISSION_CHECKLIST.md](docs/SUBMISSION_CHECKLIST.md).
+| Active assignment session | CodeTrail build and run |
+|---|---|
+| ![CodeTrail active assignment session in VS Code](docs/assets/Active-Session.png) | ![C++ program running in the CodeTrail task terminal](docs/assets/Build-Run-Task-Result.png) |
 
-## Limitations and next steps
+| Dashboard report overview | Development timeline |
+|---|---|
+| ![CodeTrail instructor dashboard report overview](docs/assets/Dashboard-Report.png) | ![CodeTrail recorded development timeline](docs/assets/Development-timeline.png) |
 
-CodeTrail is not an AI-authorship detector. Document history cannot prove authorship; large insertions may be explained by normal workflows. Recording coverage depends on the extension being active and the supported workflow being used. Only `.c`, `.cpp`, `.h`, and `.hpp` workspace files are recorded; controlled build/run support is for the current C++ file. Reports include source snapshot contents. The dashboard's notes live only in the current browser profile and are not included in the report or synchronized.
+| Snapshot comparison |
+|---|
+| ![CodeTrail source snapshot comparison](docs/assets/Snapshot-Comparison.png) |
 
-Possible future work (not implemented): student understanding checks or Code Defense, more languages, LMS integration, course-level analytics, institutional sign-in, and instructor collaboration.
+## Limitations and roadmap
 
-## Submission links
+CodeTrail is not an AI-authorship detector. Document history cannot prove who wrote the code; large insertions can have legitimate explanations. Only supported VS Code C/C++ document events and CodeTrail-initiated build/run workflows are observed. Coverage can be incomplete or interrupted, and reports contain source snapshots. Human review and student context remain necessary.
 
-- Public repository: **Not published — add URL after team review.**
-- Live dashboard: **Not deployed — add URL after production verification.**
-- Two-minute walkthrough: **Not recorded — add link after review.**
-- Grand Finale slide deck: **Not prepared/linked — add PDF or PPTX reference.**
+Potential future work, **not implemented**: student understanding checks/Code Defense, support for additional languages, LMS integration, course-level analytics, institutional authentication, and instructor collaboration.
 
-No open-source license has been added. The team should select and approve a license before adding one; no license is implied by this repository.
+## Hackathon project links
+
+- **GitHub repository:** https://github.com/Ahmad-Mahboob/Code-Trail
+- **Live dashboard:** https://dashboard-psi-six-80.vercel.app/
+- **Walkthrough video (maximum 2 minutes):** Not provided yet.
+- **Finale presentation deck (PDF/PPTX):** Not provided yet.
+
+The supplied competition brief lists the build window as **November 16–28, 2026** and the Grand Finale as **December 2, 2026**.
+
+No open-source license has been approved or included. Public competition submission does not by itself grant a license to reuse the source.

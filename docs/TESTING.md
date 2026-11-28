@@ -12,6 +12,18 @@ Run commands from the repository root unless a different directory is specified.
 | `npm run dashboard:build` | Dashboard TypeScript check and production Vite build |
 | `npm run dashboard:test` | Dashboard report importer, validation, and sample fixture tests |
 
+### Release audit results (November 28, 2026)
+
+| Command | Result |
+|---|---|
+| `npm run compile` | Passed: TypeScript check, ESLint, esbuild bundle |
+| `npm run test:unit` | Passed: 20 tests |
+| `npm run dashboard:build` | Passed: TypeScript check and Vite production build |
+| `npm run dashboard:test` | Passed: 8 tests |
+| `npm test` | Pretest compile/lint passed; Extension Host run could not start because the VS Code test runner's version/download request failed with `connect EACCES ...:443` in this network-restricted environment. This is unverified, not a test assertion failure. |
+
+The production Vite preview was also started locally; the preview page and its generated JavaScript asset both returned HTTP 200. This does not replace the requested incognito check of the hosted Vercel URL.
+
 Dashboard production output is `apps/dashboard/dist/`; extension bundle output is `dist/`. These are generated and ignored by Git.
 
 The root `npm run package` command builds the production extension bundle, not a `.vsix`. The repository has no `@vscode/vsce` tool dependency or publisher ID configured, so installing a packaged VSIX is not part of the current verified workflow; use F5 for development testing.
@@ -38,6 +50,6 @@ Use fabricated test source only. Reports include full captured snapshots.
 5. Select malformed JSON or a non-report JSON file; verify the UI explains why it was rejected.
 6. Run `npm run dashboard:build` and `npm run dashboard:test` before deployment.
 
-## Test limitations
+## Test limitations and pending manual checks
 
-The Extension Host suite may need network access to download a matching VS Code test installation. If the download is blocked, that is an environment limitation and the integration suite remains unverified; report it clearly rather than treating it as passed. The unit suite and compile command do not replace the manual F5 workflow. Vercel production checks must be performed after the team creates the project and gets an actual deployment URL.
+The Extension Host suite needs network access to resolve/download a matching VS Code test installation. The release audit's request was blocked, so the integration suite remains unverified; do not treat this as passed. The unit suite and compile command do not replace the manual F5 workflow. The production URL has been supplied and appears in GitHub About, but this environment could not fetch the Vercel host; the team must perform the incognito live-site checks in `docs/DEPLOYMENT.md`.

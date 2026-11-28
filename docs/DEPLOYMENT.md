@@ -1,78 +1,67 @@
-# GitHub and Vercel deployment
+# Deployment and repository release
 
-This guide prepares a public source repository and a static deployment of the React instructor dashboard. The extension remains a VS Code extension and is not deployed to Vercel. No repository has been published and no production deployment URL exists yet.
+CodeTrail's public repository already exists at [github.com/Ahmad-Mahboob/Code-Trail](https://github.com/Ahmad-Mahboob/Code-Trail), and the dashboard's public URL supplied by the team is [dashboard-psi-six-80.vercel.app](https://dashboard-psi-six-80.vercel.app/). The extension runs in VS Code; Vercel hosts only the static React instructor dashboard. This repository does not contain a backend.
 
-## Before publishing
+The local Git remote is `origin` and points to the same GitHub repository. The current production branch is `main`. Do not create a replacement GitHub repository or Vercel project unless the team identifies a concrete configuration issue.
 
-1. Review the root README and this documentation with the team. Confirm the registered hackathon track and official dates/rules.
-2. Confirm that no real student reports, private source files, credentials, or local recordings are in the project. Keep only fabricated fixtures.
-3. Create a new **public** GitHub repository in the team's account. Do not initialize it with a README, license, or gitignore because this project already has those files and no license has been approved.
-4. In the local repository, review `git status --short`, inspect the files, and stage only the intended release content. This task does not create commits or push.
+## Existing Vercel project settings
 
-From the project root, after reviewing the staged contents, the team can use:
+The app is in `apps/dashboard/`, has its own `package.json` and `package-lock.json`, and is built with Vite. `apps/dashboard/vite.config.ts` sets `base: './'` for relative production assets. The dashboard does not use browser-history routing, so it does not need a rewrite for deep links.
 
-```powershell
-git add .
-git status --short
-git diff --cached --stat
-git diff --cached
-git commit -m "feat: prepare CodeTrail hackathon submission"
-git branch -M main
-git remote add origin https://github.com/<TEAM>/<REPOSITORY>.git
-git push -u origin main
-```
+Expected Vercel settings:
 
-Replace placeholders with the URL shown by GitHub. Because this local repository currently has no commits or remotes, the team should review the initial commit carefully. Do not stage real exported reports or student assignment folders.
+| Setting | Value |
+|---|---|
+| Root Directory | `apps/dashboard` |
+| Framework Preset | Vite |
+| Install Command | `npm ci` |
+| Build Command | `npm run build` |
+| Output Directory | `dist` |
+| Environment Variables | None |
 
-## Create the Vercel project
+The dashboard requires no backend URL, external runtime API, secret, or environment variable. It imports a report selected by the user in the browser and does not upload it.
 
-The dashboard is in `apps/dashboard/`, has its own `package-lock.json`, uses Vite, and builds a static `dist/` directory. It has no API/backend dependency, no required environment variables, and uses relative assets (`base: './'`). It does not use browser-history routing, so no SPA rewrite is needed.
+The project configuration above matches the repository. The given production URL could not be independently fetched by the current verification environment, so the team still needs to test the live site in a fresh/incognito browser and confirm the production deployment is healthy.
 
-1. Sign in to Vercel with the GitHub account that can access the public repository.
-2. Choose **Add New → Project**, then import the CodeTrail repository.
-3. Set **Root Directory** to `apps/dashboard` and enable the option to include that directory in the deployment scope if shown.
-4. Select **Vite** as the framework preset.
-5. Use these project settings:
+## Production verification checklist
 
-   | Setting | Value |
-   |---|---|
-   | Install Command | `npm ci` |
-   | Build Command | `npm run build` |
-   | Output Directory | `dist` |
-   | Environment Variables | None |
+1. Open the Vercel URL in a private/incognito window with no team login session.
+2. Confirm the welcome page loads without a blank screen or browser-console errors.
+3. Click **Try Sample Report**; verify the overview opens.
+4. Open **Development timeline**; try event filters and indicator evidence.
+5. Open **Snapshots** and compare two versions.
+6. Close the sample and import a synthetic or authorized exported CodeTrail JSON report.
+7. Try malformed JSON or a non-report JSON file and confirm a readable validation error appears.
+8. Refresh the page and verify it loads again. Notes/status are browser-local and should not be expected to sync between browsers.
+9. Save the tested URL and date with the team's submission records.
 
-6. Deploy. Vercel should install from `apps/dashboard/package-lock.json`, run its TypeScript check and Vite production build, then publish `apps/dashboard/dist`.
-7. Open the deployment URL in a private/fresh browser window. Verify the page loads, click **Try Sample Report**, navigate through overview/timeline/snapshots, then return and import a report. Also try an invalid JSON file and confirm a readable error appears.
-8. Share the URL only after the production deployment has completed and the above checks work.
+Do not use a real student's report during public demonstration unless the team has permission. The bundled sample reports are fabricated.
 
-## Vercel CLI alternative
+## Future automatic deployments
 
-After installing/authenticating with the Vercel CLI on the team's machine, run it from the dashboard directory and follow its prompts:
+Vercel is connected to the GitHub repository per the team's project setup. When changes are pushed to the branch configured as Production Branch, Vercel should build and deploy them; pull-request previews depend on the Vercel project's Git settings. After each push, confirm the deployment build succeeds and open the generated URL. Do not assume a deployment is healthy solely because a local build passed.
+
+For dashboard changes, run from the repo root:
 
 ```powershell
-cd apps/dashboard
-vercel
+npm ci --prefix apps/dashboard
+npm run dashboard:build
+npm run dashboard:test
 ```
 
-For a production deployment, after verifying the linked project and production branch:
+Vercel's dashboard-specific install/build process also works from `apps/dashboard`:
 
 ```powershell
-vercel --prod
+npm ci
+npm run build
 ```
-
-The Vercel CLI is an optional external deployment tool; it is not an application dependency.
-
-## Future updates and previews
-
-When the Vercel project is connected to GitHub, pushes to its configured production branch trigger a deployment. Pull requests/branches can receive preview deployments if enabled by the project's Vercel Git settings. Review a preview before merging/promoting changes. Dashboard edits should pass the dashboard tests and production build locally first.
 
 ## Troubleshooting
 
-- **No `package.json` found:** check that Vercel Root Directory is `apps/dashboard`.
-- **Install/build cannot find packages:** confirm the root is correct and the dashboard lockfile is committed; use `npm ci`.
-- **Build fails on type checks:** run `npm run build` from `apps/dashboard` locally and fix the reported TypeScript or Vite issue.
-- **Blank page after deploy:** inspect browser console/network requests; confirm output directory is `dist` and project is built from `apps/dashboard`.
-- **Imported report rejected:** use a CodeTrail schema version 1 JSON export; reports over 100 MB and malformed/incompatible reports are rejected.
-- **Report content concern:** the dashboard reads the user-selected file in the browser and this source has no report upload API. Do not upload sensitive reports to public demo hosting or share a real report publicly; use the bundled synthetic data for judges.
+- **No `package.json` found:** set the Vercel Root Directory to `apps/dashboard`.
+- **Missing Node type definitions during build:** ensure the deployment uses the committed dashboard `package-lock.json`, which includes `@types/node`, then redeploy.
+- **Blank page or missing assets:** confirm the output directory is `dist`, the build runs from the dashboard root, and inspect browser network/console errors.
+- **Report rejected:** import a CodeTrail schema version 1 `.json` report; malformed, incompatible, or over-100-MB files are rejected.
+- **Build passes but the page is unavailable:** inspect the Vercel deployment status/logs and test the URL in a fresh browser session.
 
-Never place secrets in `VITE_*` variables: Vite embeds client-side variables in downloadable browser code. No environment variables are currently required.
+Do not put secrets in `VITE_*` variables because Vite embeds those values in client-side assets. No environment variables are currently needed.

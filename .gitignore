@@ -15,6 +15,11 @@ coverage/
 .env.*
 !.env.example
 !.env.*.example
+.npmrc
+*.pem
+*.key
+credentials.json
+credentials.*.json
 
 # Logs
 *.log
@@ -40,6 +45,19 @@ private-reports/
 student-recordings/
 .codetrail-build/
 
+# Local compiled binaries
+*.exe
+*.dll
+*.so
+*.dylib
+*.o
+*.obj
+
 # Generated extension packages
 *.vsix
-*.vsix
+
+# Owner-only release instructions and submission material (keep local)
+/OWNER_INSTRUCTIONS.md
+/.owner-private/
+/docs/SUBMISSION_CHECKLIST.md
+/docs/NUST_RANKING_PR_TEMPLATE.md
